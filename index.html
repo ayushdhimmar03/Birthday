@@ -1,0 +1,185 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wish | Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-red: #ff0000;
+            --dark-red: #4a0000;
+            --pure-black: #000000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--pure-black);
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Floating Heart Background */
+        .heart-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--neon-red);
+            font-size: 15px;
+            text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+            animation: float linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Main Content */
+        .content {
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 1px solid var(--neon-red);
+            color: var(--neon-red);
+            padding: 15px 40px;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        .start-btn:hover {
+            background: var(--neon-red);
+            color: black;
+            box-shadow: 0 0 30px var(--neon-red);
+        }
+
+        /* The Card Reveal */
+        #birthday-card {
+            display: none;
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            margin: 0;
+            color: white;
+            text-shadow: 0 0 15px var(--neon-red);
+        }
+
+        .sub-text {
+            color: var(--neon-red);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            font-weight: 600;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .personal-note {
+            color: #888;
+            max-width: 400px;
+            margin: 30px auto;
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        /* Small lighting heart pulse */
+        .pulse-heart {
+            color: var(--neon-red);
+            font-size: 2rem;
+            margin-top: 20px;
+            animation: heartbeat 1.5s infinite;
+            text-shadow: 0 0 20px var(--neon-red);
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="heart-bg"></div>
+
+    <div class="content">
+        <div id="intro">
+            <button class="start-btn" onclick="reveal()">Open the light</button>
+        </div>
+
+        <div id="birthday-card">
+            <span class="sub-text">Happy Birthday Dear</span>
+            <h1>Dear Piyu</h1>
+            <p class="personal-note">
+                In a world full of stars, you shine the brightest. <br>
+                Wishing you a night full of magic and a year full of wonders. 
+                Keep lighting up every room you walk into.
+            </p>
+            <div class="pulse-heart">❤</div>
+        </div>
+    </div>
+
+    <script>
+        // Function to create small floating hearts
+        function createHearts() {
+            const container = document.getElementById('heart-bg');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            heart.style.fontSize = Math.random() * 10 + 10 + 'px';
+            
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Start creating hearts immediately
+        setInterval(createHearts, 300);
+
+        function reveal() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('birthday-card').style.display = 'block';
+            
+            // Speed up heart creation for the reveal
+            setInterval(createHearts, 100);
+        }
+    </script>
+</body>
+</html
